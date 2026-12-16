@@ -1,3 +1,5 @@
 # Docker Task Manager
 
-Навчальний проєкт: вивчення Docker на прикладі Task Manager (Angular + Node.js + PostgreSQL).
+A learning project: learning Docker by building a Task Manager (Angular + Node.js + PostgreSQL).
+
+Learning plan: [docs/docker-plan.md](docs/docker-plan.md)
