@@ -1,28 +1,29 @@
-# Docker Task Manager: правила проєкту
+# Docker Task Manager: project rules
 
-Навчальний проєкт: вивчаю Docker, будуючи Task Manager (Angular + Node.js + PostgreSQL + Nginx).
-План уроків: [docs/docker-plan.md](docs/docker-plan.md).
+A learning project: I'm learning Docker by building a Task Manager (Angular + Node.js + PostgreSQL + Nginx).
+Lesson plan: [docs/docker-plan.md](docs/docker-plan.md).
 
-## Мова
+## Language
 
-- Спілкування, конспекти та коміти українською.
+- Talk to me in **Ukrainian**.
+- Everything written to the repository is in **English**: docs, instructions, lesson notes, code comments, commit messages, PR descriptions.
 
-## Як проходимо уроки
+## How lessons work
 
-- **Один урок = один тред.**
-- Структура уроку: теорія 20–30 хв → практика 30–40 хв → експерименти 10–15 хв (зламати, виправити, перевірити).
-- **Не давай готових рішень одразу.** Спочатку пояснення й підказки, далі навідні питання. Готовий код чи команду показуй лише тоді, коли я прошу або застряг після кількох спроб.
-- Перед переходом до наступного уроку я пояснюю тему своїми словами. Якщо в поясненні є прогалини, вкажи на них і дай додаткове завдання.
-- Коли я питаю «чому», відповідай через принцип роботи, а не лише через команду.
+- **One lesson = one thread.**
+- Lesson structure: theory 20–30 min → practice 30–40 min → experiments 10–15 min (break it, fix it, verify).
+- **Don't hand out full solutions up front.** Start with explanations and hints, then guiding questions. Show ready-made code or commands only when I ask, or when I'm stuck after several attempts.
+- Before moving to the next lesson, I explain the topic in my own words. If there are gaps, point them out and give an extra task.
+- When I ask "why", answer with how it works under the hood, not just with a command.
 
-## Після кожного уроку
+## After each lesson
 
-1. Конспект у `docs/notes/lesson-XX.md` (XX — номер уроку): що вивчив, ключові команди, що зламав і як виправив, питання, що лишились.
-2. Познач урок у чек-листі «Мій прогрес» у `docs/docker-plan.md` і онови лічильник.
-3. Закоміть результат уроку окремим комітом: `lesson XX: <коротко що зроблено>`.
+1. Write notes in `docs/notes/lesson-XX.md` (XX = lesson number): what I learned, key commands, what I broke and how I fixed it, open questions.
+2. Tick the lesson in the "My progress" checklist in `docs/docker-plan.md` and update the counter.
+3. Commit the lesson result as a separate commit: `lesson XX: <short summary>`.
 
-## Код і структура
+## Code and structure
 
-- Версії образів завжди конкретні (`node:22-alpine`, `postgres:17`), без `latest`.
-- Секрети тільки в `.env` (у `.gitignore`); у репозиторії лише `.env.example`.
-- Цільова структура: `frontend/`, `backend/`, `nginx/`, `compose.yaml` у корені.
+- Always pin image versions (`node:22-alpine`, `postgres:17`), never `latest`.
+- Secrets live only in `.env` (listed in `.gitignore`); only `.env.example` goes into the repository.
+- Target layout: `frontend/`, `backend/`, `nginx/`, `compose.yaml` at the root.

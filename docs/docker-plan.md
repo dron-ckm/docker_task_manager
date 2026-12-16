@@ -1,249 +1,249 @@
-# План вивчення Docker
+# Docker Learning Plan
 
-Практичний курс для Frontend-розробника: **14 уроків, 3–4 тижні**, приблизно 1–1,5 години на день, 5 днів на тиждень.
+A hands-on course for a frontend developer: **14 lessons, 3–4 weeks**, about 1–1.5 hours a day, 5 days a week.
 
-Кожен урок додає нову можливість до одного проєкту — **Task Manager** (Angular + Node.js API + PostgreSQL + Nginx). Наприкінці весь застосунок запускається однією командою.
+Each lesson adds a new capability to one project, a **Task Manager** (Angular + Node.js API + PostgreSQL + Nginx). By the end, the whole app starts with a single command.
 
 ```
 Browser → Frontend (Angular, Nginx) → Backend (Node.js API) → PostgreSQL
 ```
 
-Референс дизайну: [My task kanban – Task Management Dashboard (VKTR Supply, Dribbble)](https://dribbble.com/shots/24671911-My-task-kanban-Task-Management-Dashboard)
+Design reference: [My task kanban – Task Management Dashboard (VKTR Supply, Dribbble)](https://dribbble.com/shots/24671911-My-task-kanban-Task-Management-Dashboard)
 
-## Мета навчання
+## Learning goals
 
-- Створювати Docker-образи для Frontend-застосунків.
-- Працювати з контейнерами, мережами та томами.
-- Запускати Frontend + Backend + Database разом через Docker Compose.
-- Оптимізувати Dockerfile для production.
-- Розуміти, як Docker використовується в CI/CD та AWS.
+- Build Docker images for frontend apps.
+- Work with containers, networks and volumes.
+- Run Frontend + Backend + Database together with Docker Compose.
+- Optimize Dockerfiles for production.
+- Understand how Docker is used in CI/CD and AWS.
 
-## Мій прогрес: 0/14
+## My progress: 0/14
 
-- [ ] 1. Що таке Docker і перший контейнер
-- [ ] 2. Робота з контейнерами
-- [ ] 3. Docker Images
+- [ ] 1. What Docker is and your first container
+- [ ] 2. Working with containers
+- [ ] 3. Docker images
 - [ ] 4. Dockerfile
-- [ ] 5. Volumes та Bind Mounts
-- [ ] 6. Docker Networking
+- [ ] 5. Volumes and bind mounts
+- [ ] 6. Docker networking
 - [ ] 7. Docker Compose
-- [ ] 8. Docker для Angular / React
-- [ ] 9. Multi-stage Builds та Production
-- [ ] 10. Environment Variables та конфігурація
+- [ ] 8. Docker for Angular / React
+- [ ] 9. Multi-stage builds and production
+- [ ] 10. Environment variables and configuration
 - [ ] 11. Debugging
-- [ ] 12. Security та Best Practices
-- [ ] 13. Docker Hub та публікація Images
-- [ ] 14. CI/CD та AWS
+- [ ] 12. Security and best practices
+- [ ] 13. Docker Hub and publishing images
+- [ ] 14. CI/CD and AWS
 
 ---
 
-## Етап 1. Основи Docker (уроки 1–4)
+## Stage 1. Docker basics (lessons 1–4)
 
-### Урок 1. Що таке Docker і навіщо він потрібен
+### Lesson 1. What Docker is and why you need it
 
-**Теорія:** яку проблему вирішує Docker; контейнеризація; контейнер vs віртуальна машина; Docker Engine; Image та Container; як Frontend-розробник використовує Docker щодня.
+**Theory:** what problem Docker solves; containerization; containers vs virtual machines; Docker Engine; images and containers; how a frontend developer uses Docker day to day.
 
-**Практика:**
-1. Встановити Docker Desktop і перевірити, що він працює.
-2. Запустити тестовий контейнер `hello-world`.
-3. Запустити Nginx у фоні з пробросом порту й відкрити його в браузері.
+**Practice:**
+1. Install Docker Desktop and check that it works.
+2. Run the `hello-world` test container.
+3. Run Nginx in the background with a published port and open it in the browser.
 
-**Результат:** розумієш, що таке Image, Container і Docker Engine; запустив перший контейнер.
+**Result:** you understand what an image, a container and Docker Engine are, and you've run your first container.
 
-**Матеріали:** [What is a container?](https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/) · [Docker overview](https://docs.docker.com/get-started/docker-overview/) · [Get Docker](https://docs.docker.com/get-started/get-docker/)
+**Materials:** [What is a container?](https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/) · [Docker overview](https://docs.docker.com/get-started/docker-overview/) · [Get Docker](https://docs.docker.com/get-started/get-docker/)
 
-### Урок 2. Робота з контейнерами
+### Lesson 2. Working with containers
 
-**Теорія:** життєвий цикл контейнера; запуск, зупинка, перезапуск, видалення; detached та interactive режими; port mapping; змінні середовища; логи.
+**Theory:** container lifecycle; start, stop, restart, remove; detached and interactive modes; port mapping; environment variables; logs.
 
-**Практика:**
-1. Запусти два Nginx-контейнери одночасно на різних портах (8080 і 8081).
-2. Зайди всередину кожного й знайди HTML-файл, який віддає Nginx.
-3. Зміни його, щоб контейнери показували «Hello from container 1» і «Hello from container 2».
-4. Перевір у браузері, подивись логи, потім зупини й видали обидва контейнери.
+**Practice:**
+1. Run two Nginx containers at the same time on different ports (8080 and 8081).
+2. Get a shell inside each one and find the HTML file Nginx serves.
+3. Change it so the containers show "Hello from container 1" and "Hello from container 2".
+4. Check in the browser, look at the logs, then stop and remove both containers.
 
-**Результат:** вмієш керувати контейнерами й розумієш, як працюють порти.
+**Result:** you can manage containers and understand how ports work.
 
-**Матеріали:** [Publishing ports](https://docs.docker.com/get-started/docker-concepts/running-containers/publishing-ports/) · [Overriding container defaults](https://docs.docker.com/get-started/docker-concepts/running-containers/overriding-container-defaults/)
+**Materials:** [Publishing ports](https://docs.docker.com/get-started/docker-concepts/running-containers/publishing-ports/) · [Overriding container defaults](https://docs.docker.com/get-started/docker-concepts/running-containers/overriding-container-defaults/)
 
-### Урок 3. Docker Images
+### Lesson 3. Docker images
 
-**Теорія:** що таке Image; Docker Hub; шари (layers); теги та версії; різниця між Image і Container.
+**Theory:** what an image is; Docker Hub; layers; tags and versions; images vs containers.
 
-**Практика:**
-1. Знайди офіційні образи Node.js та Nginx на Docker Hub.
-2. Завантаж Node.js 22, подивись його розмір та історію шарів.
-3. Запусти інтерактивний контейнер Node.js і перевір версії node та npm.
-4. Порівняй образи `node:22` та `node:22-alpine`: розмір, вміст, для чого кожен.
+**Practice:**
+1. Find the official Node.js and Nginx images on Docker Hub.
+2. Pull Node.js 22 and look at its size and layer history.
+3. Run an interactive Node.js container and check the node and npm versions.
+4. Compare `node:22` and `node:22-alpine`: size, contents, when to use each.
 
-**Результат:** розумієш, звідки беруться образи, як вони зберігаються та чим відрізняються.
+**Result:** you understand where images come from, how they're stored and how they differ.
 
-**Матеріали:** [What is an image?](https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-an-image/) · [Understanding image layers](https://docs.docker.com/get-started/docker-concepts/building-images/understanding-image-layers/)
+**Materials:** [What is an image?](https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-an-image/) · [Understanding image layers](https://docs.docker.com/get-started/docker-concepts/building-images/understanding-image-layers/)
 
-### Урок 4. Власний образ: Dockerfile ⭐
+### Lesson 4. Your own image: Dockerfile ⭐
 
-**Теорія:** що таке Dockerfile; інструкції FROM, WORKDIR, COPY, RUN, CMD, EXPOSE; build context; `.dockerignore`; різниця між RUN та CMD.
+**Theory:** what a Dockerfile is; the FROM, WORKDIR, COPY, RUN, CMD and EXPOSE instructions; build context; `.dockerignore`; RUN vs CMD.
 
-**Практика:**
-1. Створи мінімальний Node.js HTTP-сервер, що відповідає «Hello from Docker!» на порту 3000.
-2. Напиши для нього Dockerfile на базі `node:22-alpine`.
-3. Збери образ, запусти контейнер, перевір у браузері.
-4. Зміни текст відповіді, перезбери й подивись, які шари Docker узяв з кешу.
-5. Додай `.dockerignore` (щонайменше `node_modules`).
+**Practice:**
+1. Create a minimal Node.js HTTP server that replies "Hello from Docker!" on port 3000.
+2. Write a Dockerfile for it based on `node:22-alpine`.
+3. Build the image, run a container, check it in the browser.
+4. Change the response text, rebuild, and see which layers Docker took from cache.
+5. Add a `.dockerignore` (at least `node_modules`).
 
-**Результат:** самостійно створив Docker-образ для Node.js-застосунку.
+**Result:** you've built a Docker image for a Node.js app on your own.
 
-**Матеріали:** [Writing a Dockerfile](https://docs.docker.com/get-started/docker-concepts/building-images/writing-a-dockerfile/) · [Using the build cache](https://docs.docker.com/get-started/docker-concepts/building-images/using-the-build-cache/)
+**Materials:** [Writing a Dockerfile](https://docs.docker.com/get-started/docker-concepts/building-images/writing-a-dockerfile/) · [Using the build cache](https://docs.docker.com/get-started/docker-concepts/building-images/using-the-build-cache/)
 
-## Етап 2. Дані та мережа (уроки 5–7)
+## Stage 2. Data and networking (lessons 5–7)
 
-### Урок 5. Volumes та Bind Mounts
+### Lesson 5. Volumes and bind mounts
 
-**Теорія:** чому дані контейнера зникають; Volume; Bind Mount; різниця між ними; де Docker зберігає дані.
+**Theory:** why container data disappears; volumes; bind mounts; the difference between them; where Docker stores data.
 
-**Практика:**
-1. Запусти PostgreSQL 17 без тому, створи таблицю й додай кілька записів.
-2. Видали контейнер, створи заново й переконайся, що дані зникли.
-3. Повтори з іменованим Volume: видали й перестворюй контейнер, дані мають залишитися.
+**Practice:**
+1. Run PostgreSQL 17 without a volume, create a table and insert a few rows.
+2. Remove the container, recreate it and confirm the data is gone.
+3. Repeat with a named volume: remove and recreate the container, the data should survive.
 
-**Результат:** розумієш, як зберігати дані незалежно від життєвого циклу контейнера.
+**Result:** you understand how to keep data independent of the container lifecycle.
 
-**Матеріали:** [Persisting container data](https://docs.docker.com/get-started/docker-concepts/running-containers/persisting-container-data/) · [Sharing local files](https://docs.docker.com/get-started/docker-concepts/running-containers/sharing-local-files/) · [Volumes](https://docs.docker.com/engine/storage/volumes/)
+**Materials:** [Persisting container data](https://docs.docker.com/get-started/docker-concepts/running-containers/persisting-container-data/) · [Sharing local files](https://docs.docker.com/get-started/docker-concepts/running-containers/sharing-local-files/) · [Volumes](https://docs.docker.com/engine/storage/volumes/)
 
-### Урок 6. Docker Networking
+### Lesson 6. Docker networking
 
-**Теорія:** як контейнери спілкуються; bridge network; DNS у мережі Docker; чому `localhost` у контейнері — не твій комп'ютер.
+**Theory:** how containers talk to each other; bridge networks; DNS inside a Docker network; why `localhost` inside a container isn't your computer.
 
-**Практика:**
-1. Створи власну мережу `app-network`.
-2. Запусти в ній PostgreSQL з іменем `database`.
-3. Запусти в тій самій мережі контейнер з Node.js і підключись до бази за hostname `database`.
-4. Перевір, що з'єднання працює, і поясни, чому без спільної мережі воно не працювало б.
+**Practice:**
+1. Create your own network called `app-network`.
+2. Run PostgreSQL in it with the name `database`.
+3. Run a Node.js container on the same network and connect to the database using the hostname `database`.
+4. Confirm the connection works and explain why it wouldn't without a shared network.
 
-**Результат:** розумієш, як Backend звертається до Database в іншому контейнері.
+**Result:** you understand how a backend reaches a database in another container.
 
-**Матеріали:** [Networking overview](https://docs.docker.com/engine/network/) · [Multi-container applications](https://docs.docker.com/get-started/docker-concepts/running-containers/multi-container-applications/)
+**Materials:** [Networking overview](https://docs.docker.com/engine/network/) · [Multi-container applications](https://docs.docker.com/get-started/docker-concepts/running-containers/multi-container-applications/)
 
-### Урок 7. Docker Compose ⭐
+### Lesson 7. Docker Compose ⭐
 
-**Теорія:** що таке Compose і `compose.yaml`; services; залежності між сервісами; змінні середовища; запуск і зупинка всього однією командою.
+**Theory:** what Compose and `compose.yaml` are; services; dependencies between services; environment variables; starting and stopping everything with one command.
 
-**Практика:**
-1. Опиши в `compose.yaml` два сервіси: `backend` (Node.js) і `database` (PostgreSQL з іменованим томом).
-2. Напиши Backend, який підключається до PostgreSQL.
-3. Підніми все однією командою, перевір зв'язок Backend → Database, подивись логи.
-4. Зупини проєкт і переконайся, що том із даними зберігся.
+**Practice:**
+1. Describe two services in `compose.yaml`: `backend` (Node.js) and `database` (PostgreSQL with a named volume).
+2. Write a backend that connects to PostgreSQL.
+3. Bring everything up with one command, check the Backend → Database connection, read the logs.
+4. Stop the project and confirm the data volume survived.
 
-**Результат:** вмієш піднімати систему з кількох сервісів однією командою.
+**Result:** you can bring up a multi-service system with one command.
 
-**Матеріали:** [What is Docker Compose?](https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-docker-compose/) · [Compose quickstart](https://docs.docker.com/compose/gettingstarted/)
+**Materials:** [What is Docker Compose?](https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-docker-compose/) · [Compose quickstart](https://docs.docker.com/compose/gettingstarted/)
 
-## Етап 3. Docker для Frontend-розробника (уроки 8–10)
+## Stage 3. Docker for frontend developers (lessons 8–10)
 
-### Урок 8. Angular у Docker (development)
+### Lesson 8. Angular in Docker (development)
 
-**Теорія:** як контейнеризувати Angular; Node.js у контейнері; dev-режим; bind mount для live reload; навіщо Node.js не ставити прямо на сервер.
+**Theory:** how to containerize Angular; Node.js inside a container; dev mode; bind mounts for live reload; why you don't install Node.js directly on a server.
 
-**Практика:**
-1. Створи Angular-застосунок для Task Manager у `frontend/`.
-2. Напиши dev-Dockerfile, який запускає dev-сервер на порту 4200 (зверни увагу на host `0.0.0.0`).
-3. Запусти з bind mount коду, але так, щоб `node_modules` залишались з образу.
-4. Зміни компонент і переконайся, що браузер оновився сам.
+**Practice:**
+1. Create the Task Manager Angular app in `frontend/`.
+2. Write a dev Dockerfile that runs the dev server on port 4200 (mind the `0.0.0.0` host).
+3. Run it with a bind mount for the code, while keeping `node_modules` from the image.
+4. Change a component and confirm the browser reloads on its own.
 
-**Результат:** Angular працює в Docker у dev-режимі з автооновленням.
+**Result:** Angular runs in Docker in dev mode with live reload.
 
-**Матеріали:** [Angular language-specific guide](https://docs.docker.com/guides/angular/)
+**Materials:** [Angular language-specific guide](https://docs.docker.com/guides/angular/)
 
-### Урок 9. Multi-stage Builds та Production ⭐
+### Lesson 9. Multi-stage builds and production ⭐
 
-**Теорія:** чому dev-образ не для production; multi-stage build; як працює Nginx; як віддавати Angular build через Nginx; чому в production-образі не потрібен Node.js.
+**Theory:** why a dev image isn't for production; multi-stage builds; how Nginx works; serving an Angular build with Nginx; why the production image doesn't need Node.js.
 
-**Практика:**
-1. Напиши production-Dockerfile з двома стадіями: збірка на Node.js → статичні файли в Nginx.
-2. Знайди правильний шлях до результату збірки у своєму проєкті.
-3. Збери, запусти, перевір у браузері.
-4. Порівняй розміри dev- і prod-образів; перевір, що Node.js у фінальному образі немає.
+**Practice:**
+1. Write a production Dockerfile with two stages: build on Node.js → static files in Nginx.
+2. Find the correct build output path for your project.
+3. Build, run, check in the browser.
+4. Compare the dev and prod image sizes; confirm Node.js isn't in the final image.
 
-**Результат:** вмієш збирати оптимізований production-образ для Angular.
+**Result:** you can build an optimized production image for Angular.
 
-**Матеріали:** [Multi-stage builds](https://docs.docker.com/get-started/docker-concepts/building-images/multi-stage-builds/) · [Multi-stage builds (manual)](https://docs.docker.com/build/building/multi-stage/)
+**Materials:** [Multi-stage builds](https://docs.docker.com/get-started/docker-concepts/building-images/multi-stage-builds/) · [Multi-stage builds (manual)](https://docs.docker.com/build/building/multi-stage/)
 
-### Урок 10. Environment Variables та конфігурація
+### Lesson 10. Environment variables and configuration
 
-**Теорія:** змінні середовища; ENV vs ARG; `.env`-файли; як зберігати секрети; чому паролі не можна класти в Dockerfile.
+**Theory:** environment variables; ENV vs ARG; `.env` files; how to store secrets; why passwords must never go into a Dockerfile.
 
-**Практика:**
-1. Зроби так, щоб Backend брав порт і адресу бази зі змінних середовища.
-2. Передай їх через Compose, а значення винеси в `.env`.
-3. Зміни порт через `.env`, перезапусти й перевір.
-4. Додай `.env` у `.gitignore`, а в репозиторій поклади `.env.example`.
+**Practice:**
+1. Make the backend read its port and database URL from environment variables.
+2. Pass them through Compose and move the values into `.env`.
+3. Change the port via `.env`, restart and verify.
+4. Add `.env` to `.gitignore` and commit an `.env.example` instead.
 
-**Результат:** вмієш конфігурувати застосунок для різних середовищ без зміни коду.
+**Result:** you can configure the app for different environments without changing code.
 
-**Матеріали:** [Environment variables in Compose](https://docs.docker.com/compose/how-tos/environment-variables/)
+**Materials:** [Environment variables in Compose](https://docs.docker.com/compose/how-tos/environment-variables/)
 
-## Етап 4. Production і реальні сценарії (уроки 11–14)
+## Stage 4. Production and real-world scenarios (lessons 11–14)
 
-### Урок 11. Debugging
+### Lesson 11. Debugging
 
-**Теорія:** як діагностувати проблеми; логи; стан контейнера; healthcheck; перевірка мережевих з'єднань; що робити, коли контейнер постійно перезапускається.
+**Theory:** how to diagnose problems; logs; container state; healthchecks; checking network connections; what to do when a container keeps restarting.
 
-**Практика:** навмисно зламай Task Manager і знайди причину кожної поломки лише через логи, `inspect` та список контейнерів:
-1. Неправильний пароль PostgreSQL.
-2. Зупинена база під час роботи Backend.
-3. Неправильний порт.
-4. Backend не може знайти Database за hostname.
+**Practice:** break the Task Manager on purpose and find the cause of each failure using only logs, `inspect` and the container list:
+1. Wrong PostgreSQL password.
+2. Database stopped while the backend is running.
+3. Wrong port.
+4. Backend can't resolve the database hostname.
 
-Потім додай healthcheck для бази й зроби так, щоб Backend чекав на «здорову» базу.
+Then add a healthcheck to the database and make the backend wait for a healthy database.
 
-**Результат:** вмієш самостійно діагностувати проблеми в Docker.
+**Result:** you can diagnose Docker problems on your own.
 
-**Матеріали:** [Control startup order in Compose](https://docs.docker.com/compose/how-tos/startup-order/)
+**Materials:** [Control startup order in Compose](https://docs.docker.com/compose/how-tos/startup-order/)
 
-### Урок 12. Security та Best Practices
+### Lesson 12. Security and best practices
 
-**Теорія:** чому не запускати від root; інструкція USER; `.dockerignore`; чому секрети не можна зберігати в образі; сканування вразливостей; конкретні версії замість `latest`.
+**Theory:** why not to run as root; the USER instruction; `.dockerignore`; why secrets must not be stored in an image; vulnerability scanning; pinned versions instead of `latest`.
 
-**Практика:**
-1. Переведи Backend-образ на запуск від не-root користувача.
-2. Додай `.dockerignore` і переконайся, що `.env` не потрапляє в образ.
-3. Проскануй образ через Docker Scout і розібрати його рекомендації.
+**Practice:**
+1. Switch the backend image to run as a non-root user.
+2. Add a `.dockerignore` and make sure `.env` doesn't end up in the image.
+3. Scan the image with Docker Scout and go through its recommendations.
 
-**Результат:** вмієш створювати безпечніші образи.
+**Result:** you can build safer images.
 
-**Матеріали:** [Building best practices](https://docs.docker.com/build/building/best-practices/) · [Docker Scout](https://docs.docker.com/scout/)
+**Materials:** [Building best practices](https://docs.docker.com/build/building/best-practices/) · [Docker Scout](https://docs.docker.com/scout/)
 
-### Урок 13. Docker Hub та публікація образів
+### Lesson 13. Docker Hub and publishing images
 
-**Теорія:** що таке registry; Docker Hub; теги; завантаження образів; як інший розробник запустить твій застосунок.
+**Theory:** what a registry is; Docker Hub; tags; pushing images; how another developer runs your app.
 
-**Практика:**
-1. Створи безкоштовний акаунт Docker Hub і авторизуйся.
-2. Познач свій production-образ тегом з версією і завантаж його.
-3. Видали локальний образ, завантаж з Docker Hub заново й запусти.
+**Practice:**
+1. Create a free Docker Hub account and log in.
+2. Tag your production image with a version and push it.
+3. Delete the local image, pull it back from Docker Hub and run it.
 
-**Результат:** вмієш ділитися образами з іншими.
+**Result:** you can share images with others.
 
-**Матеріали:** [What is a registry?](https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-registry/) · [Build, tag, and publish an image](https://docs.docker.com/get-started/docker-concepts/building-images/build-tag-and-publish-an-image/)
+**Materials:** [What is a registry?](https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-registry/) · [Build, tag, and publish an image](https://docs.docker.com/get-started/docker-concepts/building-images/build-tag-and-publish-an-image/)
 
-### Урок 14. CI/CD та AWS
+### Lesson 14. CI/CD and AWS
 
-**Теорія:** що відбувається після `git push`; збирання образів у GitHub Actions; автоматичні тести; публікація в registry; AWS ECR; як Docker використовується в ECS.
+**Theory:** what happens after `git push`; building images in GitHub Actions; automated tests; publishing to a registry; AWS ECR; how Docker is used in ECS.
 
-**Практика:**
-1. Створи GitHub Actions workflow: push → тести → збірка образу → публікація в Docker Hub.
-2. Додай кешування збірки й теги за версією/коміт-хешем.
-3. За бажанням: заміни Docker Hub на AWS ECR.
+**Practice:**
+1. Create a GitHub Actions workflow: push → tests → build image → publish to Docker Hub.
+2. Add build caching and tags based on version / commit hash.
+3. Optional: replace Docker Hub with AWS ECR.
 
-**Результат:** розумієш повний цикл від коду до готового для деплою образу.
+**Result:** you understand the full path from code to a deployable image.
 
-**Матеріали:** [GitHub Actions with Docker](https://docs.docker.com/build/ci/github-actions/) · [Amazon ECR](https://docs.aws.amazon.com/AmazonECR/latest/userguide/what-is-ecr.html)
+**Materials:** [GitHub Actions with Docker](https://docs.docker.com/build/ci/github-actions/) · [Amazon ECR](https://docs.aws.amazon.com/AmazonECR/latest/userguide/what-is-ecr.html)
 
 ---
 
-## Фінальний проєкт: Task Manager у Docker
+## Final project: Task Manager in Docker
 
-Цільова структура репозиторію:
+Target repository layout:
 
 ```
 task-manager/
@@ -256,36 +256,36 @@ task-manager/
 └── README.md
 ```
 
-Вимоги:
+Requirements:
 
-- [ ] Angular Frontend працює в окремому контейнері.
-- [ ] Node.js Backend працює в окремому контейнері.
-- [ ] PostgreSQL працює в окремому контейнері.
-- [ ] Nginx віддає Frontend і проксує API-запити.
-- [ ] Дані PostgreSQL зберігаються після перезапуску.
-- [ ] Усі сервіси запускаються через `docker compose up`.
-- [ ] Є окремі Development та Production конфігурації.
-- [ ] Образи оптимізовані за допомогою multi-stage builds.
-- [ ] Образи опубліковані в Docker Hub.
-- [ ] GitHub Actions автоматично збирає образи та запускає тести.
+- [ ] The Angular frontend runs in its own container.
+- [ ] The Node.js backend runs in its own container.
+- [ ] PostgreSQL runs in its own container.
+- [ ] Nginx serves the frontend and proxies API requests.
+- [ ] PostgreSQL data survives restarts.
+- [ ] All services start with `docker compose up`.
+- [ ] There are separate development and production configurations.
+- [ ] Images are optimized with multi-stage builds.
+- [ ] Images are published to Docker Hub.
+- [ ] GitHub Actions builds the images and runs the tests automatically.
 
-## Безкоштовні курси для підтримки
+## Free courses to support the plan
 
-1. **[Docker Get Started](https://docs.docker.com/get-started/)** — офіційний шлях від першого контейнера до Compose. Основний матеріал.
-2. **[Docker 101 Tutorial](https://www.docker.com/101-tutorial/)** — короткий інтерактивний курс для закріплення бази.
-3. **[Play with Docker](https://labs.play-with-docker.com/)** — Docker у браузері, якщо треба поекспериментувати без встановлення.
+1. **[Docker Get Started](https://docs.docker.com/get-started/)** — the official path from your first container to Compose. The main resource.
+2. **[Docker 101 Tutorial](https://www.docker.com/101-tutorial/)** — a short interactive course to reinforce the basics.
+3. **[Play with Docker](https://labs.play-with-docker.com/)** — Docker in the browser, for experimenting without installing anything.
 
-## Як проходити уроки
+## How to work through the lessons
 
-- 20–30 хв теорії → 30–40 хв практики → 10–15 хв експериментів (зламати, виправити, перевірити).
-- Після кожного уроку в Git має залишитись результат і короткий конспект.
-- Не переходь далі, поки не можеш пояснити тему своїми словами.
+- 20–30 min theory → 30–40 min practice → 10–15 min experiments (break it, fix it, verify).
+- After each lesson, the repository should contain a result and short notes.
+- Don't move on until you can explain the topic in your own words.
 
-## Рекомендації
+## Recommendations
 
-- **Пиши команди руками, а не копіюй.** Через тиждень пальці пам'ятатимуть `docker ps`, `logs`, `exec`.
-- **Ламай навмисно.** Найкраще розуміння приходить, коли ти бачиш помилку й шукаєш причину сам.
-- **Слідкуй за розміром образів.** Після кожного уроку дивись `docker images` і `docker system df`; час від часу прибирай непотрібне через `docker system prune`.
-- **Завжди вказуй версії образів** (`node:22-alpine`, `postgres:17`), а не `latest`, вже з перших уроків.
-- **Порядок у Dockerfile важливий для кешу:** спершу те, що змінюється рідко (залежності), потім код.
-- **Kubernetes — пізніше.** Спершу впевнено Docker, Dockerfile, Compose, Volumes і Networking. Цього вже достатньо для щоденної роботи Frontend-розробника.
+- **Type commands by hand, don't copy them.** After a week, `docker ps`, `logs` and `exec` will be muscle memory.
+- **Break things on purpose.** The best understanding comes from seeing an error and finding the cause yourself.
+- **Watch your image sizes.** After each lesson, check `docker images` and `docker system df`; clean up from time to time with `docker system prune`.
+- **Always pin image versions** (`node:22-alpine`, `postgres:17`) instead of `latest`, starting from the first lessons.
+- **Order in a Dockerfile matters for caching:** rarely changing things (dependencies) first, then the code.
+- **Kubernetes can wait.** Get confident with Docker, Dockerfiles, Compose, volumes and networking first. That's already enough for a frontend developer's day-to-day work.
