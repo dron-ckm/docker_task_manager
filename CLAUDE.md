@@ -15,6 +15,7 @@ Lesson plan: [docs/docker-plan.md](docs/docker-plan.md).
 - **Don't hand out full solutions up front.** Start with explanations and hints, then guiding questions. Show ready-made code or commands only when I ask, or when I'm stuck after several attempts.
 - Before moving to the next lesson, I explain the topic in my own words. If there are gaps, point them out and give an extra task.
 - When I ask "why", answer with how it works under the hood, not just with a command.
+- After explaining a new concept, ask me 1–2 check questions so I can verify I really understood it. Wait for my answer, then point out any gaps.
 
 ## After each lesson
 
