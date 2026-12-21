@@ -11,6 +11,7 @@ Lesson plan: [docs/docker-plan.md](docs/docker-plan.md).
 ## How lessons work
 
 - **One lesson = one thread.**
+- At the start of each lesson, read `docs/docker-plan.md` (progress checklist) and the latest notes in `docs/notes/`, then briefly recap where I stopped and any open questions before new material.
 - Lesson structure: theory 20–30 min → practice 30–40 min → experiments 10–15 min (break it, fix it, verify).
 - **Don't hand out full solutions up front.** Start with explanations and hints, then guiding questions. Show ready-made code or commands only when I ask, or when I'm stuck after several attempts.
 - Before moving to the next lesson, I explain the topic in my own words. If there are gaps, point them out and give an extra task.
